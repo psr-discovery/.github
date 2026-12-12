@@ -80,6 +80,9 @@ $requestFactory = Discover::httpRequestFactory();
 // Returns a PSR-17 ResponseFactoryInterface instance
 $responseFactory = Discover::httpResponseFactory();
 
+// Returns a PSR-17 ServerRequestFactoryInterface instance
+$serverRequestFactory = Discover::httpServerRequestFactory();
+
 // Returns a PSR-17 StreamFactoryInterface instance
 $streamFactory = Discover::httpStreamFactory();
 
@@ -92,6 +95,8 @@ $uriFactory = Discover::httpUriFactory();
 // Returns a PSR-7 RequestInterface instance
 $request = $requestFactory->createRequest('GET', 'https://example.com');
 ```
+
+`Discover::httpServerRequestFactory()` requires `psr-discovery/discovery` 1.4 and `psr-discovery/http-factory-implementations` 1.6, or later.
 
 Please see the [psr-discovery/http-factory-implementations](https://github.com/psr-discovery/http-factory-implementations) repository for a list of the supported implementations. If a particular implementation is missing you'd like to see, please open a pull request adding support.
 
@@ -147,6 +152,8 @@ use PsrDiscovery\Discover;
 $cache = Discover::cache();
 ```
 
+Most cache libraries cannot be built without configuration. When only such libraries are installed, as in a Laravel or Symfony application, `Discover::cache()` returns `null` and `Discover::caches()` lists what is installed.
+
 Please see the [psr-discovery/cache-implementations](https://github.com/psr-discovery/cache-implementations) repository for a list of the supported implementations. If a particular implementation is missing you'd like to see, please open a pull request adding support.
 
 ### PSR-3 Logs
@@ -164,6 +171,8 @@ use PsrDiscovery\Discover;
 
 $log = Discover::log();
 ```
+
+Most loggers cannot be built without configuration. When only such libraries are installed, as in a Laravel or Symfony application, `Discover::log()` returns `null` and `Discover::logs()` lists what is installed.
 
 Please see the [psr-discovery/log-implementations](https://github.com/psr-discovery/log-implementations) repository for a list of the supported implementations. If a particular implementation is missing you'd like to see, please open a pull request adding support.
 
